@@ -1,0 +1,10 @@
+file_format: "1"
+id: MxHackpad
+name: MxHackpad
+type: shield
+requires: [esp32s3]
+features:
+  - keys
+  - encoder
+  - display
+  -Looks cool ig

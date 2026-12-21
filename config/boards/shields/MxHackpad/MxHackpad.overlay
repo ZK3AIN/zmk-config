@@ -1,0 +1,69 @@
+#include <dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ { 
+    chosen {
+    zmk,kscan = &default_kscan;
+    zephyr,display =&oled;
+};
+
+default_kscan: kscan {
+    compatible = "zmk,kscan-gpio-direct";
+    
+    input-gpios =
+    <&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+    <&gpio0 12 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+    <&gpio0 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+    <&gpio0 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+    <&gpio0 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+};
+    encoder: encoder {
+        compatible = "alps,ec11";
+        a-gpios = <&gpio0 9 GPIO_ACTIVE_HIGH>;
+        b-gpios = <&gpio0 10 GPIO_ACTIVE_HIGH>;
+        steps = <80>;
+        status = "okay";
+    };
+        sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&encoder>;
+        triggers-per-rotation = <20>;
+    };
+};
+
+&pinctrl {
+    i2c0_default: i2c0_default {
+        group1 {
+            pinmux = <I2C0_SDA_GPIO16>, /* OLED SDA - replace 8 */
+                     <I2C0_SCL_GPIO17>; /* OLED SCL - replace 9 */
+            bias-pull-up;
+            drive-open-drain;
+            output-high;
+        };
+    };
+};
+
+&i2c0 {
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_FAST>;
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-names = "default";
+
+    oled: ssd1306@3c {
+        compatible = "solomon,ssd1306fb";
+        reg = <0x3c>;
+        width = <128>;
+        height = <32>;         
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <31>; 
+        segment-remap;
+        com-invdir;
+        com-sequential;         
+        inversion-on;
+        prechargep = <0x22>;
+    };
+};
+
+
+

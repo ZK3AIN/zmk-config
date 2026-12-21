@@ -1,0 +1,6 @@
+if MxHackpad
+
+config ZMK_KEYBOARD_NAME
+    default "MxHackpad"
+
+endif
