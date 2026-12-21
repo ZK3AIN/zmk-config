@@ -42,4 +42,3 @@
              path: |
                build/zephyr/zmk.bin
                build/zephyr/zmk.elf
-   EOF
