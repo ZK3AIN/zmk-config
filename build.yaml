@@ -1,3 +1,3 @@
 include:
-  - board: esp32s3_devkitc/esp32s3/procpu
+  - board: esp32s3_devkitc
     shield: MxHackpad
