@@ -37,19 +37,19 @@ jobs:
           west build -s zmk/app -b esp32s3_devkitm -- -DSHIELD=MxHackpad -DZMK_CONFIG="${{ github.workspace }}/config"
 
       - name: Check and merge ESP32-S3 image
-     run: |
-       ls -la build/zephyr/
-       ls -la build/ || true
-       pip3 install esptool
-       python3 -m esptool --chip esp32s3 elf2image --flash_mode dio --flash_freq 80m --flash_size 16MB -o build/zephyr/zmk-bootable.bin build/zephyr/zmk.elf
+        run: |
+          ls -la build/zephyr/
+          ls -la build/ || true
+          pip3 install esptool
+          python3 -m esptool --chip esp32s3 elf2image --flash_mode dio --flash_freq 80m --flash_size 16MB -o build/zephyr/zmk-bootable.bin build/zephyr/zmk.elf
 
-   - name: Upload firmware artifact
-     uses: actions/upload-artifact@v4
-     with:
-       name: MxHackpad-firmware
-       path: |
-         build/zephyr/zmk-bootable.bin
-         build/zephyr/zmk.bin
-         build/zephyr/zmk.elf
-         build/esp32s3/bootloader/bootloader.bin
-         build/esp32s3/partition_table/partition-table.bin
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MxHackpad-firmware
+          path: |
+            build/zephyr/zmk-bootable.bin
+            build/zephyr/zmk.bin
+            build/zephyr/zmk.elf
+            build/esp32s3/bootloader/bootloader.bin
+            build/esp32s3/partition_table/partition-table.bin
